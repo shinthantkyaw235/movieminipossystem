@@ -1,0 +1,10 @@
+-- No default password is shipped, and no sample trips are inserted.
+-- Create the first Admin with ONE of these (see README.md):
+--   1) CLI:     php database/create_admin.php
+--   2) Browser: set SETUP_KEY in config/app.php and open /setup.php
+--   3) Manual:  generate a hash with
+--                 php -r "echo password_hash('YourStrongPassword', PASSWORD_DEFAULT), PHP_EOL;"
+--               then uncomment and run:
+--
+-- INSERT INTO users (DriverName, Username, PasswordHash, Role, IsActive)
+-- VALUES ('System Admin', 'admin', 'PASTE_HASH_HERE', 'Admin', 1);

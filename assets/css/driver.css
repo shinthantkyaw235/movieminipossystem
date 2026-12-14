@@ -1,0 +1,555 @@
+
+/* =====================================
+   DRIVER LAYOUT
+===================================== */
+
+.driver .main {
+  max-width: 720px;
+  padding-bottom: 100px;
+  min-width: 0;
+}
+
+/* =====================================
+   BOTTOM NAVIGATION
+===================================== */
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 62px;
+  font-size: .75rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.nav a.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+
+/* =====================================
+   TRIP LIST
+===================================== */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.trip-item {
+  width: 100%;
+  min-width: 0;
+}
+
+.trip {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  margin: 0;
+}
+
+.trip.live {
+  border: 2px solid var(--primary);
+}
+
+.trip header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.meta b {
+  color: var(--text);
+}
+
+/* =====================================
+   TRIP FILTER CHIPS
+===================================== */
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.chips button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chips button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* =====================================
+   TRIP LIST ACTION BUTTONS
+===================================== */
+
+.trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.trip-actions .btn {
+  flex: 1 1 120px;
+  min-height: 42px;
+  margin: 0;
+}
+
+/* =====================================
+   TRIP DETAILS ACTION BUTTONS
+===================================== */
+
+.trip-detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.trip-detail-actions .btn {
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+}
+
+.trip-main-action {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 20px;
+}
+
+/* =====================================
+   EXPENSE LIST
+===================================== */
+
+.expense-list {
+  margin-bottom: 20px;
+}
+
+.expense {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.expense:last-child {
+  border-bottom: 0;
+}
+
+.expense-info {
+  flex: 1 1 150px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.expense-info small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+/* Both possible expense action wrapper names */
+.expense-actions,
+.expense .actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.expense-actions strong,
+.expense .actions strong {
+  color: var(--danger);
+  white-space: nowrap;
+}
+
+.expense-actions .btn,
+.expense .actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 40px;
+  margin: 0;
+}
+
+/* =====================================
+   FINISH TRIP
+===================================== */
+
+.finish-card {
+  margin-top: 22px;
+}
+
+.finish-action {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .driver .main {
+    padding-bottom: 100px;
+  }
+
+  .trip-actions {
+    gap: 10px;
+  }
+
+  .trip-actions .btn {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
+  }
+
+  /* Expense card */
+  .expense {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 12px 0 !important;
+    width: 100%;
+  }
+
+  .expense-info {
+    display: block;
+    width: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .expense-info small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Force amount onto its own line */
+  .expense-actions,
+  .expense .actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0;
+    margin: 6px 0 0 !important;
+  }
+
+  .expense-actions strong,
+  .expense .actions strong {
+    display: block !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100%;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+    margin: 0 0 4px !important;
+  }
+
+  /* Edit and Delete buttons */
+  .expense-actions .btn,
+  .expense .actions .btn {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px !important;
+    min-height: 38px !important;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+
+  .trip-detail-actions {
+    gap: 12px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (min-width: 481px) and (max-width: 759px) {
+
+  .expense {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .expense-actions,
+  .expense .actions {
+    justify-content: flex-end;
+  }
+
+}
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 760px) {
+
+  .driver .main {
+    padding-bottom: 24px;
+  }
+
+  .nav {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav a {
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 16px;
+    min-height: 48px;
+    font-size: .95rem;
+  }
+
+  .trip-detail-actions {
+    flex-direction: row;
+  }
+
+  .trip-detail-actions .btn {
+    flex: 1;
+  }
+
+  .expense {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .expense-actions,
+  .expense .actions {
+    justify-content: flex-end;
+  }
+
+}
+
+/* =====================================
+   EXPENSE REVIEW STATUS
+===================================== */
+
+.expense-review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.badge.expense-pending {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge.expense-approved {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.badge.expense-rejected {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.expense-review-note {
+  margin: 5px 0 0;
+  padding: 9px 11px;
+  width: 100%;
+  border-radius: 8px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.rejected-expense-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rejected-expense-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rejected-expense-amount {
+  color: var(--danger);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* =====================================
+   RESPONSIVE DRIVER BOTTOM NAVIGATION
+   Icon + readable label on every device
+===================================== */
+
+@media (max-width: 759px) {
+  .driver .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    padding: 6px max(8px, env(safe-area-inset-left))
+             calc(6px + env(safe-area-inset-bottom))
+             max(8px, env(safe-area-inset-right));
+    box-sizing: border-box;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, .08);
+  }
+
+  .driver .nav a {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 5px 3px;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+    font-size: clamp(10px, 2.8vw, 12px);
+    border-radius: 10px;
+  }
+
+  .driver .nav a span {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-align: center;
+  }
+
+  .driver .nav a svg.lucide {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(19px, 5.5vw, 23px);
+    height: clamp(19px, 5.5vw, 23px);
+  }
+
+  .driver .main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 350px) {
+  .driver .nav a {
+    min-height: 66px;
+    padding-inline: 1px;
+    font-size: 10px;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .driver .nav a {
+    transition: color .18s ease, background-color .18s ease;
+  }
+}
